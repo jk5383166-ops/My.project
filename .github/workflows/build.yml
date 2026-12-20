@@ -17,6 +17,7 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -28,7 +29,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Setup Java JDK
         uses: actions/setup-java@v4
@@ -38,9 +39,8 @@ jobs:
 
       - name: Install & Build Android Project
         run: |
-          npm install
+          npm ci
           npm run build
-          npx cap init "MeraApp" "com.mera.app" --web-dir=www
           npx cap add android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
 
