@@ -1,0 +1,842 @@
+[
+  {
+    "id": 1,
+    "name": "Windows 11 Pro",
+    "category": "Windows",
+    "arch": "x86_64",
+    "engine": "QEMU/Wine",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 2,
+    "name": "Windows 10 LTSC",
+    "category": "Windows",
+    "arch": "x86_64",
+    "engine": "QEMU/Wine",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 3,
+    "name": "Windows 7 Ultimate",
+    "category": "Windows",
+    "arch": "x86_64",
+    "engine": "Wine/Box64",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 4,
+    "name": "Windows XP SP3",
+    "category": "Windows",
+    "arch": "i386",
+    "engine": "Wine/Box86",
+    "min_ram": "512M"
+  },
+  {
+    "id": 5,
+    "name": "Windows 98 SE",
+    "category": "Windows",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "128M"
+  },
+  {
+    "id": 6,
+    "name": "macOS Sonoma 14",
+    "category": "macOS",
+    "arch": "x86_64",
+    "engine": "QEMU-OpenCore",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 7,
+    "name": "macOS Ventura 13",
+    "category": "macOS",
+    "arch": "x86_64",
+    "engine": "QEMU-OpenCore",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 8,
+    "name": "macOS Monterey 12",
+    "category": "macOS",
+    "arch": "x86_64",
+    "engine": "QEMU-OpenCore",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 9,
+    "name": "macOS Big Sur 11",
+    "category": "macOS",
+    "arch": "x86_64",
+    "engine": "QEMU-OpenCore",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 10,
+    "name": "Mac OS X Snow Leopard",
+    "category": "macOS",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 11,
+    "name": "Ubuntu 24.04 LTS",
+    "category": "Linux",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 12,
+    "name": "Ubuntu 22.04 LTS",
+    "category": "Linux",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 13,
+    "name": "Kubuntu",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 14,
+    "name": "Xubuntu",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 15,
+    "name": "Lubuntu",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 16,
+    "name": "Debian 12 Bookworm",
+    "category": "Linux",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 17,
+    "name": "Debian 11 Bullseye",
+    "category": "Linux",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 18,
+    "name": "Arch Linux",
+    "category": "Linux",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 19,
+    "name": "Manjaro Linux",
+    "category": "Linux",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 20,
+    "name": "EndeavourOS",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 21,
+    "name": "Garuda Linux",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 22,
+    "name": "Kali Linux",
+    "category": "Security",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 23,
+    "name": "Parrot Security OS",
+    "category": "Security",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 24,
+    "name": "BlackArch Linux",
+    "category": "Security",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 25,
+    "name": "Tails OS",
+    "category": "Security",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 26,
+    "name": "Fedora Workstation",
+    "category": "Linux",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 27,
+    "name": "Linux Mint Cinnamon",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 28,
+    "name": "Pop!_OS",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 29,
+    "name": "Zorin OS",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 30,
+    "name": "elementary OS",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 31,
+    "name": "openSUSE Tumbleweed",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 32,
+    "name": "Alpine Linux",
+    "category": "Lightweight",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "256M"
+  },
+  {
+    "id": 33,
+    "name": "Puppy Linux",
+    "category": "Lightweight",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "512M"
+  },
+  {
+    "id": 34,
+    "name": "Tiny Core Linux",
+    "category": "Lightweight",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "128M"
+  },
+  {
+    "id": 35,
+    "name": "Damn Small Linux",
+    "category": "Lightweight",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "64M"
+  },
+  {
+    "id": 36,
+    "name": "Gentoo Linux",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 37,
+    "name": "Slackware",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 38,
+    "name": "Void Linux",
+    "category": "Linux",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "512M"
+  },
+  {
+    "id": 39,
+    "name": "NixOS",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 40,
+    "name": "MX Linux",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 41,
+    "name": "Deepin OS",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 42,
+    "name": "Solus OS",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 43,
+    "name": "antiX Linux",
+    "category": "Lightweight",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "256M"
+  },
+  {
+    "id": 44,
+    "name": "Bodhi Linux",
+    "category": "Lightweight",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "512M"
+  },
+  {
+    "id": 45,
+    "name": "Peppermint OS",
+    "category": "Lightweight",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 46,
+    "name": "FreeBSD 14",
+    "category": "BSD",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 47,
+    "name": "OpenBSD 7.5",
+    "category": "BSD",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 48,
+    "name": "NetBSD",
+    "category": "BSD",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "512M"
+  },
+  {
+    "id": 49,
+    "name": "DragonFly BSD",
+    "category": "BSD",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 50,
+    "name": "GhostBSD",
+    "category": "BSD",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 51,
+    "name": "ChromeOS Flex",
+    "category": "Cloud/Web",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 52,
+    "name": "FydeOS",
+    "category": "Cloud/Web",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 53,
+    "name": "Android-x86",
+    "category": "Mobile",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 54,
+    "name": "Bliss OS",
+    "category": "Mobile",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 55,
+    "name": "PrimeOS",
+    "category": "Mobile",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 56,
+    "name": "Haiku OS (BeOS)",
+    "category": "Alternative",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "512M"
+  },
+  {
+    "id": 57,
+    "name": "ReactOS",
+    "category": "Alternative",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "512M"
+  },
+  {
+    "id": 58,
+    "name": "KolibriOS",
+    "category": "Alternative",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "64M"
+  },
+  {
+    "id": 59,
+    "name": "MenuetOS",
+    "category": "Alternative",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "64M"
+  },
+  {
+    "id": 60,
+    "name": "TempleOS",
+    "category": "Alternative",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "512M"
+  },
+  {
+    "id": 61,
+    "name": "FreeDOS",
+    "category": "Retro",
+    "arch": "i386",
+    "engine": "QEMU/DOSBox",
+    "min_ram": "32M"
+  },
+  {
+    "id": 62,
+    "name": "MS-DOS 6.22",
+    "category": "Retro",
+    "arch": "i386",
+    "engine": "QEMU/DOSBox",
+    "min_ram": "16M"
+  },
+  {
+    "id": 63,
+    "name": "OS/2 Warp 4",
+    "category": "Retro",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "128M"
+  },
+  {
+    "id": 64,
+    "name": "Solaris 11",
+    "category": "Unix",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 65,
+    "name": "OpenIndiana",
+    "category": "Unix",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 66,
+    "name": "MINIX 3",
+    "category": "Unix",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "256M"
+  },
+  {
+    "id": 67,
+    "name": "Red Hat Enterprise Linux",
+    "category": "Server",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 68,
+    "name": "Rocky Linux",
+    "category": "Server",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 69,
+    "name": "AlmaLinux",
+    "category": "Server",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 70,
+    "name": "CentOS Stream",
+    "category": "Server",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 71,
+    "name": "Oracle Linux",
+    "category": "Server",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 72,
+    "name": "TrueNAS CORE",
+    "category": "Server",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 73,
+    "name": "Proxmox VE",
+    "category": "Server",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 74,
+    "name": "pfSense",
+    "category": "Router",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 75,
+    "name": "OPNsense",
+    "category": "Router",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 76,
+    "name": "OpenWrt",
+    "category": "Router",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "256M"
+  },
+  {
+    "id": 77,
+    "name": "SteamOS (HoloISO)",
+    "category": "Gaming",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 78,
+    "name": "Batocera.linux",
+    "category": "Gaming",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 79,
+    "name": "Lakka OS",
+    "category": "Gaming",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 80,
+    "name": "Ubuntu Studio",
+    "category": "Multimedia",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 81,
+    "name": "Fedora Silverblue",
+    "category": "Immutable",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 82,
+    "name": "Vanilla OS",
+    "category": "Immutable",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 83,
+    "name": "BlendOS",
+    "category": "Immutable",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 84,
+    "name": "Qubes OS",
+    "category": "Security",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "6144M"
+  },
+  {
+    "id": 85,
+    "name": "Whonix",
+    "category": "Security",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 86,
+    "name": "Kodachi Linux",
+    "category": "Security",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 87,
+    "name": "BackBox Linux",
+    "category": "Security",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 88,
+    "name": "CAINE Linux",
+    "category": "Security",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 89,
+    "name": "Archcraft",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 90,
+    "name": "ArcoLinux",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 91,
+    "name": "Artix Linux",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 92,
+    "name": "CachyOS",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 93,
+    "name": "Nobara Linux",
+    "category": "Gaming",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "4096M"
+  },
+  {
+    "id": 94,
+    "name": "Mageia",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 95,
+    "name": "PCLinuxOS",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 96,
+    "name": "Clear Linux",
+    "category": "Linux",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 97,
+    "name": "Puppy Slacko",
+    "category": "Lightweight",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "512M"
+  },
+  {
+    "id": 98,
+    "name": "SliTaz",
+    "category": "Lightweight",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "128M"
+  },
+  {
+    "id": 99,
+    "name": "Porteus",
+    "category": "Lightweight",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "512M"
+  },
+  {
+    "id": 100,
+    "name": "Raspberry Pi OS (x86)",
+    "category": "Educational",
+    "arch": "i386",
+    "engine": "QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 101,
+    "name": "Edubuntu",
+    "category": "Educational",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 102,
+    "name": "Trisquel GNU/Linux",
+    "category": "Free Software",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 103,
+    "name": "PureOS",
+    "category": "Free Software",
+    "arch": "x86_64",
+    "engine": "QEMU",
+    "min_ram": "2048M"
+  },
+  {
+    "id": 104,
+    "name": "Devuan",
+    "category": "Linux",
+    "arch": "aarch64",
+    "engine": "PRoot/QEMU",
+    "min_ram": "1024M"
+  },
+  {
+    "id": 105,
+    "name": "AmigaOS 4.1",
+    "category": "Retro",
+    "arch": "ppc",
+    "engine": "QEMU-PPC",
+    "min_ram": "512M"
+  }
+]

@@ -18,5 +18,7 @@ npm ci
 npm run build
 ```
 
-The build copies the offline page into `www/` for the Capacitor Android
-application.
+The build copies the offline page and `os-catalog.json` into `www/` for the
+Capacitor Android application. The catalog is bundled as an app asset and
+requires no external-storage permission. Imported records are displayed as
+user-supplied reference data; their compatibility metadata is not verified.

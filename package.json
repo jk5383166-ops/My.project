@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "mkdir -p www && cp index.html www/"
+    "build": "mkdir -p www && cp index.html os-catalog.json www/"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

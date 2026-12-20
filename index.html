@@ -513,7 +513,7 @@
           </div>
           <div class="count-card" aria-live="polite">
             <span class="count-value" id="total-count">0</span>
-            <span class="count-label">systems in this curated guide</span>
+            <span class="count-label">systems in this offline catalog</span>
           </div>
         </section>
 
@@ -569,10 +569,11 @@
           <div class="note">
             <span aria-hidden="true">ⓘ</span>
             <span>
-              <strong>Reference only.</strong> This directory works offline and does not
+              <strong>Reference only.</strong>               This directory works offline and does not
               contain, install, or run operating systems or ISO images. No OS can be
               installed or run without its required storage and hardware; official links
-              open only when you have internet access.
+              open only when you have internet access. Imported catalog metadata is
+              user-supplied and has not been independently verified.
             </span>
           </div>
         </section>
@@ -585,7 +586,7 @@
     </div>
 
     <script>
-      const systems = [
+      const curatedSystems = [
         {
           name: "Windows 11",
           family: "Windows",
@@ -900,6 +901,7 @@
         },
       ];
 
+      const systems = [...curatedSystems];
       const grid = document.querySelector("#os-grid");
       const search = document.querySelector("#search");
       const resultsCount = document.querySelector("#results-count");
@@ -907,7 +909,40 @@
       const filters = [...document.querySelectorAll(".filter")];
       let activeFamily = "All";
 
-      totalCount.textContent = String(systems.length);
+      function normalizeImportedSystem(entry) {
+        const familyByCategory = {
+          Windows: "Windows",
+          macOS: "macOS",
+          BSD: "BSD",
+          Mobile: "Mobile",
+          Linux: "Linux",
+          Lightweight: "Linux",
+          Security: "Linux",
+          Server: "Linux",
+          Gaming: "Linux",
+          Immutable: "Linux",
+          Educational: "Linux",
+          "Free Software": "Linux",
+          Multimedia: "Linux",
+          "Cloud/Web": "Other",
+          Router: "Other",
+          Alternative: "Other",
+          Retro: "Other",
+          Unix: "Other",
+        };
+        const family = familyByCategory[entry.category] || "Other";
+        const details = [entry.arch, entry.min_ram && `Min ${entry.min_ram}`]
+          .filter(Boolean)
+          .join(" · ");
+
+        return {
+          name: entry.name,
+          family,
+          kind: [entry.category, details].filter(Boolean).join(" · "),
+          description: "Imported from the uploaded catalog. Compatibility and system requirements have not been independently verified.",
+          keywords: `${entry.category} ${entry.arch} ${entry.min_ram} ${entry.engine}`,
+        };
+      }
 
       function createCard(system) {
         const card = document.createElement("article");
@@ -930,19 +965,25 @@
         const description = document.createElement("p");
         description.textContent = system.description;
 
-        const link = document.createElement("a");
-        link.className = "card-link";
-        link.href = system.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.append(document.createTextNode("Official site "));
-        const arrow = document.createElement("span");
-        arrow.setAttribute("aria-hidden", "true");
-        arrow.textContent = "↗";
-        link.append(arrow);
+        const source = system.url
+          ? document.createElement("a")
+          : document.createElement("span");
+        source.className = "card-link";
+        if (system.url) {
+          source.href = system.url;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+          source.append(document.createTextNode("Official site "));
+          const arrow = document.createElement("span");
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "↗";
+          source.append(arrow);
+        } else {
+          source.textContent = "User-supplied entry";
+        }
 
         top.append(family, kind);
-        card.append(top, title, description, link);
+        card.append(top, title, description, source);
         return card;
       }
 
@@ -984,6 +1025,27 @@
       });
 
       render();
+      fetch("./os-catalog.json")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Could not load the bundled catalog (${response.status}).`);
+          }
+          return response.json();
+        })
+        .then((entries) => {
+          if (!Array.isArray(entries) || entries.some((entry) => !entry.name || !entry.category)) {
+            throw new Error("The bundled catalog has an invalid data format.");
+          }
+          systems.push(...entries.map(normalizeImportedSystem));
+          totalCount.textContent = String(systems.length);
+          render();
+        })
+        .catch((error) => {
+          totalCount.textContent = String(systems.length);
+          render();
+          resultsCount.textContent = `Catalog data failed to load; showing ${systems.length} built-in systems.`;
+          console.error(error);
+        });
     </script>
   </body>
 </html>
