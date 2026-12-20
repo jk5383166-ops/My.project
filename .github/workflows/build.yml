@@ -3,7 +3,17 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'capacitor.config.json'
+      - 'project-app.exe.zip'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -28,11 +38,44 @@ jobs:
           npm ci
           npm run build
           npx cap add android
+          mkdir -p android/app/src/main/assets/project-app
+          unzip -o project-app.exe.zip -d android/app/src/main/assets/project-app
+          python3 - <<'PY'
+          from pathlib import Path
+
+          gradle_file = Path("android/app/build.gradle")
+          content = gradle_file.read_text()
+          marker = "defaultConfig {"
+          if content.count(marker) != 1:
+              raise SystemExit(f"Expected exactly one {marker!r} in {gradle_file}")
+          content = content.replace(
+              marker,
+              marker + "\n        ndk {\n            abiFilters 'arm64-v8a'\n        }",
+              1,
+          )
+          gradle_file.write_text(content)
+          PY
           cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cd ..
+          mkdir -p assets
+          cp android/app/build/outputs/apk/debug/app-debug.apk assets/app-release-app.apk
+
+      - name: Commit APK asset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/app-release-app.apk
+          if git diff --cached --quiet; then
+            echo "APK asset is unchanged."
+            exit 0
+          fi
+          git commit -m "Update bundled 64-bit Android APK" \
+            -m "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+          git push
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: MeraPehlaApp-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: app-release-app
+          path: assets/app-release-app.apk
           
