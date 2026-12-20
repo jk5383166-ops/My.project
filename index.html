@@ -1,30 +1,989 @@
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mera App</title>
+    <meta
+      name="description"
+      content="An offline-friendly reference directory for desktop, server, and mobile operating systems."
+    />
+    <meta name="theme-color" content="#10110f" />
+    <link rel="icon" href="data:," />
+    <title>Open Systems Atlas</title>
     <style>
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        font-family: sans-serif;
-        background: #f4f6f8;
-        color: #1f2937;
+      :root {
+        color-scheme: dark;
+        --bg: #10110f;
+        --panel: #191b18;
+        --panel-raised: #20231f;
+        --line: #30342e;
+        --text: #f2f3ed;
+        --muted: #a4a99e;
+        --accent: #c4f06b;
+        --accent-ink: #1b2410;
+        --blue: #a9c8ff;
       }
 
-      main {
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 82% 0%, rgb(196 240 107 / 9%), transparent 34rem),
+          var(--bg);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        gap: 11px;
+        align-items: center;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 750;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 9px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 15px;
+      }
+
+      .offline-label,
+      .eyebrow {
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .offline-label {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+
+      .offline-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px rgb(196 240 107 / 55%);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 220px;
+        gap: 32px;
+        align-items: end;
+        padding-block: 74px 44px;
+      }
+
+      h1 {
+        max-width: 720px;
+        margin: 12px 0 17px;
+        font-size: clamp(42px, 7vw, 72px);
+        font-weight: 720;
+        letter-spacing: -0.065em;
+        line-height: 0.99;
+      }
+
+      h1 span {
+        color: var(--accent);
+      }
+
+      .intro {
+        max-width: 640px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .count-card {
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: rgb(25 27 24 / 78%);
+      }
+
+      .count-value {
+        display: block;
+        color: var(--accent);
+        font-size: 37px;
+        font-weight: 720;
+        letter-spacing: -0.06em;
+        line-height: 1.1;
+      }
+
+      .count-label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .directory {
+        padding-bottom: 62px;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) auto;
+        gap: 18px;
+        align-items: center;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: var(--panel);
+      }
+
+      .search-wrap {
+        position: relative;
+      }
+
+      .search-icon {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        color: var(--muted);
+        font-size: 17px;
+        transform: translateY(-53%);
+        pointer-events: none;
+      }
+
+      #search {
+        width: 100%;
+        min-height: 46px;
+        padding: 0 15px 0 43px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        outline: none;
+        background: #111310;
+        color: var(--text);
+        font: inherit;
+      }
+
+      #search::placeholder {
+        color: #777d72;
+      }
+
+      #search:focus-visible,
+      .filter:focus-visible,
+      .card-link:focus-visible,
+      .studio-link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .filter {
+        min-height: 37px;
+        padding: 0 12px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .filter:hover {
+        color: var(--text);
+      }
+
+      .filter[aria-pressed="true"] {
+        border-color: rgb(196 240 107 / 35%);
+        background: rgb(196 240 107 / 12%);
+        color: var(--accent);
+      }
+
+      .results-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        padding: 25px 2px 14px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .results-line strong {
+        color: var(--text);
+        font-weight: 650;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .os-card {
+        display: flex;
+        min-height: 183px;
+        flex-direction: column;
+        padding: 19px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: linear-gradient(145deg, rgb(32 35 31 / 92%), rgb(25 27 24 / 96%));
+        transition:
+          border-color 150ms ease,
+          transform 150ms ease;
+      }
+
+      .os-card:hover {
+        transform: translateY(-2px);
+        border-color: #535b4c;
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .family-tag {
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .kind-tag {
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: #2a2d28;
+        color: #b7bcb1;
+        font-size: 10px;
+      }
+
+      .os-card h3 {
+        margin: 0 0 7px;
+        font-size: 19px;
+        font-weight: 680;
+        letter-spacing: -0.035em;
+      }
+
+      .os-card p {
+        margin: 0 0 17px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .card-link {
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+        align-self: flex-start;
+        margin-top: auto;
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .card-link:hover,
+      .studio-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+        padding: 56px 18px;
+        border: 1px dashed var(--line);
+        border-radius: 14px;
+        color: var(--muted);
         text-align: center;
+      }
+
+      .empty-state strong {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--text);
+        font-size: 17px;
+      }
+
+      .studio-panel {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: center;
+        margin-top: 40px;
+        padding: 24px;
+        border: 1px solid #3b4930;
+        border-radius: 16px;
+        background:
+          radial-gradient(ellipse at 90% 50%, rgb(196 240 107 / 9%), transparent 55%),
+          #171b14;
+      }
+
+      .studio-panel .eyebrow {
+        margin: 0 0 8px;
+      }
+
+      .studio-panel h2 {
+        margin: 0 0 7px;
+        font-size: 22px;
+        letter-spacing: -0.04em;
+      }
+
+      .studio-panel p:not(.eyebrow) {
+        max-width: 660px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .studio-link {
+        display: inline-flex;
+        min-height: 43px;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 15px;
+        border-radius: 9px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 12px;
+        font-weight: 750;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .note {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 16px;
+        padding: 13px 15px;
+        border-radius: 10px;
+        background: #191b18;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .note strong {
+        color: var(--text);
+      }
+
+      footer {
+        padding-block: 20px 30px;
+        border-top: 1px solid var(--line);
+        color: #797f74;
+        font-size: 11px;
+      }
+
+      @media (max-width: 850px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr) 170px;
+        }
+
+        .controls {
+          grid-template-columns: 1fr;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .shell {
+          width: min(100% - 28px, 1120px);
+        }
+
+        header {
+          min-height: 63px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 22px;
+          padding-block: 55px 30px;
+        }
+
+        h1 {
+          font-size: clamp(42px, 12vw, 62px);
+        }
+
+        .count-card {
+          display: flex;
+          gap: 12px;
+          align-items: baseline;
+          padding: 12px 15px;
+        }
+
+        .count-value {
+          font-size: 25px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .os-card {
+          min-height: 165px;
+        }
+
+        .studio-panel {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          padding: 20px;
+        }
+
+        .studio-link {
+          justify-self: start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Mera App</h1>
-      <p>App successfully created.</p>
-    </main>
+    <div class="shell">
+      <header>
+        <a class="brand" href="#" aria-label="Open Systems Atlas home">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>OPEN SYSTEMS ATLAS</span>
+        </a>
+        <span class="offline-label"><span class="offline-dot"></span>Offline-ready</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <div class="eyebrow">A field guide to operating systems</div>
+            <h1 id="page-title">Find your next <span>system.</span></h1>
+            <p class="intro">
+              Explore desktop, server, and mobile operating systems in one searchable,
+              offline-friendly directory.
+            </p>
+          </div>
+          <div class="count-card" aria-live="polite">
+            <span class="count-value" id="total-count">0</span>
+            <span class="count-label">systems in this curated guide</span>
+          </div>
+        </section>
+
+        <section class="directory" aria-label="Operating system directory">
+          <div class="controls">
+            <label class="search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                id="search"
+                type="search"
+                placeholder="Search systems, families, or keywords..."
+                autocomplete="off"
+                aria-label="Search operating systems"
+              />
+            </label>
+            <div class="filters" role="group" aria-label="Filter by system family">
+              <button class="filter" type="button" data-family="All" aria-pressed="true">All</button>
+              <button class="filter" type="button" data-family="Windows" aria-pressed="false">Windows</button>
+              <button class="filter" type="button" data-family="macOS" aria-pressed="false">macOS</button>
+              <button class="filter" type="button" data-family="Linux" aria-pressed="false">Linux</button>
+              <button class="filter" type="button" data-family="BSD" aria-pressed="false">BSD</button>
+              <button class="filter" type="button" data-family="Other" aria-pressed="false">Other</button>
+              <button class="filter" type="button" data-family="Mobile" aria-pressed="false">Mobile</button>
+            </div>
+          </div>
+
+          <div class="results-line">
+            <span id="results-count" aria-live="polite"></span>
+            <span>Reference entries · external sites need internet</span>
+          </div>
+          <div class="grid" id="os-grid"></div>
+
+          <section class="studio-panel" aria-labelledby="studio-title">
+            <div>
+              <p class="eyebrow">For app makers</p>
+              <h2 id="studio-title">Android Studio</h2>
+              <p>
+                Android's official IDE for building apps. It is separate software, not an
+                operating system; supported host systems and hardware requirements depend
+                on the Android Studio release.
+              </p>
+            </div>
+            <a
+              class="studio-link"
+              href="https://developer.android.com/studio"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Android Studio site <span aria-hidden="true">↗</span>
+            </a>
+          </section>
+
+          <div class="note">
+            <span aria-hidden="true">ⓘ</span>
+            <span>
+              <strong>Reference only.</strong> This directory works offline and does not
+              contain, install, or run operating systems or ISO images. No OS can be
+              installed or run without its required storage and hardware; official links
+              open only when you have internet access.
+            </span>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Open Systems Atlas · Independent reference directory. Product names belong to
+        their respective owners.
+      </footer>
+    </div>
+
+    <script>
+      const systems = [
+        {
+          name: "Windows 11",
+          family: "Windows",
+          kind: "Desktop",
+          description: "Microsoft's current desktop operating system. Check device requirements and release lifecycle before upgrading.",
+          url: "https://www.microsoft.com/windows/",
+          keywords: "pc laptop microsoft",
+        },
+        {
+          name: "Windows 10",
+          family: "Windows",
+          kind: "Desktop · legacy",
+          description: "A widely used Windows release. Standard support ended in October 2025; check Microsoft's current lifecycle guidance.",
+          url: "https://learn.microsoft.com/lifecycle/products/windows-10-home-and-pro",
+          keywords: "pc laptop microsoft old",
+        },
+        {
+          name: "Windows 8.1",
+          family: "Windows",
+          kind: "Desktop · legacy",
+          description: "An older Windows release whose support has ended. Included here as a historical reference.",
+          url: "https://learn.microsoft.com/lifecycle/products/windows-81",
+          keywords: "pc laptop microsoft old",
+        },
+        {
+          name: "Windows 8",
+          family: "Windows",
+          kind: "Desktop · legacy",
+          description: "A historical Windows release whose support has ended. Included as a reference, not a recommended system.",
+          url: "https://learn.microsoft.com/lifecycle/products/windows-8",
+          keywords: "pc laptop microsoft old",
+        },
+        {
+          name: "Windows 7",
+          family: "Windows",
+          kind: "Desktop · legacy",
+          description: "A historical Windows release whose support has ended. Not recommended for internet-connected use.",
+          url: "https://learn.microsoft.com/lifecycle/products/windows-7",
+          keywords: "pc laptop microsoft old",
+        },
+        {
+          name: "macOS",
+          family: "macOS",
+          kind: "Desktop",
+          description: "Apple's operating system for Mac computers. Compatibility and available upgrades vary by Mac model.",
+          url: "https://www.apple.com/macos/",
+          keywords: "apple mac desktop",
+        },
+        {
+          name: "Ubuntu",
+          family: "Linux",
+          kind: "Desktop · server",
+          description: "A popular Linux distribution with desktop, server, and long-term support editions.",
+          url: "https://ubuntu.com/",
+          keywords: "debian canonical",
+        },
+        {
+          name: "Debian",
+          family: "Linux",
+          kind: "Desktop · server",
+          description: "A community-maintained distribution known for stable releases and a large software archive.",
+          url: "https://www.debian.org/",
+          keywords: "ubuntu",
+        },
+        {
+          name: "Fedora",
+          family: "Linux",
+          kind: "Desktop · server",
+          description: "A community Linux distribution offering Workstation, Server, and specialized editions.",
+          url: "https://fedoraproject.org/",
+          keywords: "red hat workstation",
+        },
+        {
+          name: "Arch Linux",
+          family: "Linux",
+          kind: "Desktop",
+          description: "A flexible, rolling-release distribution designed for users who want to configure their system.",
+          url: "https://archlinux.org/",
+          keywords: "rolling",
+        },
+        {
+          name: "Linux Mint",
+          family: "Linux",
+          kind: "Desktop",
+          description: "A desktop-focused distribution with familiar workflows and multiple desktop editions.",
+          url: "https://linuxmint.com/",
+          keywords: "ubuntu debian",
+        },
+        {
+          name: "openSUSE",
+          family: "Linux",
+          kind: "Desktop · server",
+          description: "A Linux project with rolling-release Tumbleweed and stable Leap editions.",
+          url: "https://www.opensuse.org/",
+          keywords: "suse leap tumbleweed",
+        },
+        {
+          name: "Manjaro",
+          family: "Linux",
+          kind: "Desktop",
+          description: "A desktop distribution based on Arch Linux, with installer and hardware configuration tools.",
+          url: "https://manjaro.org/",
+          keywords: "arch",
+        },
+        {
+          name: "Pop!_OS",
+          family: "Linux",
+          kind: "Desktop",
+          description: "A Linux desktop distribution developed by System76 for general use and developer workflows.",
+          url: "https://system76.com/pop/",
+          keywords: "ubuntu",
+        },
+        {
+          name: "elementary OS",
+          family: "Linux",
+          kind: "Desktop",
+          description: "A Linux distribution focused on a cohesive desktop experience and curated apps.",
+          url: "https://elementary.io/",
+          keywords: "ubuntu",
+        },
+        {
+          name: "Zorin OS",
+          family: "Linux",
+          kind: "Desktop",
+          description: "An Ubuntu-based desktop distribution designed to be approachable for new Linux users.",
+          url: "https://zorin.com/os/",
+          keywords: "ubuntu",
+        },
+        {
+          name: "Kali Linux",
+          family: "Linux",
+          kind: "Security · testing",
+          description: "A specialized Debian-based distribution for authorized security testing and digital forensics.",
+          url: "https://www.kali.org/",
+          keywords: "debian penetration testing",
+        },
+        {
+          name: "MX Linux",
+          family: "Linux",
+          kind: "Desktop",
+          description: "A midweight desktop distribution based on Debian Stable.",
+          url: "https://mxlinux.org/",
+          keywords: "debian",
+        },
+        {
+          name: "Alpine Linux",
+          family: "Linux",
+          kind: "Server · container",
+          description: "A compact, security-oriented distribution often used in containers and lightweight systems.",
+          url: "https://alpinelinux.org/",
+          keywords: "server minimal",
+        },
+        {
+          name: "Gentoo",
+          family: "Linux",
+          kind: "Desktop · server",
+          description: "A source-based distribution offering extensive control over system configuration.",
+          url: "https://www.gentoo.org/",
+          keywords: "customize source",
+        },
+        {
+          name: "NixOS",
+          family: "Linux",
+          kind: "Desktop · server",
+          description: "A Linux distribution with declarative system configuration and reproducible package management.",
+          url: "https://nixos.org/",
+          keywords: "declarative",
+        },
+        {
+          name: "Rocky Linux",
+          family: "Linux",
+          kind: "Server",
+          description: "A community enterprise Linux distribution intended for server and workstation use.",
+          url: "https://rockylinux.org/",
+          keywords: "enterprise rhel",
+        },
+        {
+          name: "AlmaLinux",
+          family: "Linux",
+          kind: "Server",
+          description: "An open-source enterprise Linux distribution with community and organizational support.",
+          url: "https://almalinux.org/",
+          keywords: "enterprise rhel",
+        },
+        {
+          name: "Slackware",
+          family: "Linux",
+          kind: "Desktop · server",
+          description: "One of the oldest actively maintained Linux distributions, emphasizing simplicity and user control.",
+          url: "https://www.slackware.com/",
+          keywords: "classic",
+        },
+        {
+          name: "EndeavourOS",
+          family: "Linux",
+          kind: "Desktop",
+          description: "An Arch-based distribution that pairs a guided installer with an open-ended system.",
+          url: "https://endeavouros.com/",
+          keywords: "arch rolling",
+        },
+        {
+          name: "Raspberry Pi OS",
+          family: "Linux",
+          kind: "Desktop · embedded",
+          description: "A Debian-based operating system optimized for Raspberry Pi single-board computers.",
+          url: "https://www.raspberrypi.com/software/",
+          keywords: "debian arm",
+        },
+        {
+          name: "FreeBSD",
+          family: "BSD",
+          kind: "Desktop · server",
+          description: "A complete Unix-like operating system used on servers, appliances, and desktops.",
+          url: "https://www.freebsd.org/",
+          keywords: "unix",
+        },
+        {
+          name: "OpenBSD",
+          family: "BSD",
+          kind: "Desktop · server",
+          description: "A security-focused, Unix-like operating system in the BSD family.",
+          url: "https://www.openbsd.org/",
+          keywords: "unix secure",
+        },
+        {
+          name: "NetBSD",
+          family: "BSD",
+          kind: "Desktop · server",
+          description: "A portable BSD operating system supporting a wide range of computer architectures.",
+          url: "https://www.netbsd.org/",
+          keywords: "unix portable",
+        },
+        {
+          name: "DragonFly BSD",
+          family: "BSD",
+          kind: "Desktop · server",
+          description: "A BSD operating system focused on performance, scalability, and system design.",
+          url: "https://www.dragonflybsd.org/",
+          keywords: "unix",
+        },
+        {
+          name: "ChromeOS",
+          family: "Other",
+          kind: "Desktop",
+          description: "Google's operating system for Chromebooks, built around web apps and integrated services.",
+          url: "https://www.google.com/chromebook/chromeos/",
+          keywords: "google laptop",
+        },
+        {
+          name: "ChromeOS Flex",
+          family: "Other",
+          kind: "Desktop",
+          description: "A Google operating system for installing on some existing PCs and Macs; hardware certification matters.",
+          url: "https://chromeos.google/products/chromeos-flex/",
+          keywords: "google pc mac",
+        },
+        {
+          name: "Haiku",
+          family: "Other",
+          kind: "Desktop",
+          description: "An open-source desktop operating system inspired by BeOS.",
+          url: "https://www.haiku-os.org/",
+          keywords: "beos",
+        },
+        {
+          name: "ReactOS",
+          family: "Other",
+          kind: "Desktop · experimental",
+          description: "An open-source project aiming to provide compatibility with Windows applications and drivers.",
+          url: "https://reactos.org/",
+          keywords: "windows compatibility",
+        },
+        {
+          name: "illumos",
+          family: "Other",
+          kind: "Server · Unix-like",
+          description: "An open-source Unix operating-system family with roots in OpenSolaris.",
+          url: "https://illumos.org/",
+          keywords: "solaris unix",
+        },
+        {
+          name: "FreeDOS",
+          family: "Other",
+          kind: "Desktop · legacy",
+          description: "A free DOS-compatible operating system for legacy software and hardware.",
+          url: "https://www.freedos.org/",
+          keywords: "dos old",
+        },
+        {
+          name: "Android",
+          family: "Mobile",
+          kind: "Mobile · embedded",
+          description: "A mobile operating system used by many device makers, with version and update support varying by device.",
+          url: "https://www.android.com/",
+          keywords: "phone tablet google",
+        },
+        {
+          name: "GrapheneOS",
+          family: "Mobile",
+          kind: "Mobile · privacy",
+          description: "A security- and privacy-focused Android-based operating system for supported devices.",
+          url: "https://grapheneos.org/",
+          keywords: "phone android",
+        },
+        {
+          name: "postmarketOS",
+          family: "Mobile",
+          kind: "Mobile · community",
+          description: "A Linux-based mobile operating system project supporting selected phones and other devices.",
+          url: "https://postmarketos.org/",
+          keywords: "phone linux",
+        },
+      ];
+
+      const grid = document.querySelector("#os-grid");
+      const search = document.querySelector("#search");
+      const resultsCount = document.querySelector("#results-count");
+      const totalCount = document.querySelector("#total-count");
+      const filters = [...document.querySelectorAll(".filter")];
+      let activeFamily = "All";
+
+      totalCount.textContent = String(systems.length);
+
+      function createCard(system) {
+        const card = document.createElement("article");
+        card.className = "os-card";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const family = document.createElement("span");
+        family.className = "family-tag";
+        family.textContent = system.family;
+
+        const kind = document.createElement("span");
+        kind.className = "kind-tag";
+        kind.textContent = system.kind;
+
+        const title = document.createElement("h3");
+        title.textContent = system.name;
+
+        const description = document.createElement("p");
+        description.textContent = system.description;
+
+        const link = document.createElement("a");
+        link.className = "card-link";
+        link.href = system.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(document.createTextNode("Official site "));
+        const arrow = document.createElement("span");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+        link.append(arrow);
+
+        top.append(family, kind);
+        card.append(top, title, description, link);
+        return card;
+      }
+
+      function render() {
+        const query = search.value.trim().toLocaleLowerCase();
+        const matches = systems.filter((system) => {
+          const matchesFamily = activeFamily === "All" || system.family === activeFamily;
+          const searchable = `${system.name} ${system.family} ${system.kind} ${system.description} ${system.keywords}`
+            .toLocaleLowerCase();
+          return matchesFamily && searchable.includes(query);
+        });
+
+        grid.replaceChildren();
+        if (matches.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const title = document.createElement("strong");
+          title.textContent = "No systems found";
+          const message = document.createElement("span");
+          message.textContent = "Try another search or choose a different family.";
+          empty.append(title, message);
+          grid.append(empty);
+        } else {
+          grid.append(...matches.map(createCard));
+        }
+
+        resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "system" : "systems"} shown`;
+      }
+
+      search.addEventListener("input", render);
+      filters.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFamily = button.dataset.family;
+          filters.forEach((filter) => {
+            filter.setAttribute("aria-pressed", String(filter === button));
+          });
+          render();
+        });
+      });
+
+      render();
+    </script>
   </body>
 </html>
