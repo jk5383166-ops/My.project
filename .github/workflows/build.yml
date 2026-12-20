@@ -1,1 +1,52 @@
+{
+  "name": "mera-pehla-app",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html www/"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
+name: Build Android APK
 
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install & Build Android Project
+        run: |
+          npm install
+          npm run build
+          npx cap init "MeraApp" "com.mera.app" --web-dir=www
+          npx cap add android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeraPehlaApp-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          
